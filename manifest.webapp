@@ -12,6 +12,9 @@
     "name": "Twake Workplace",
     "url": "https://twake.app"
   },
+  "standalone": true,
+  "client_url_flag": "docs.embedded-app-url",
+  "service_url_flag": "docs.embedded-app-url",
   "routes": {
     "/": {
       "folder": "/",
@@ -25,6 +28,16 @@
       "type": "io.cozy.files",
       "verbs": ["ALL"]
     },
+    "contacts": {
+      "description": "Required to suggest recipients when sharing a document",
+      "type": "io.cozy.contacts",
+      "verbs": ["GET"]
+    },
+    "groups": {
+      "description": "Required to suggest the groups of the organization when sharing a document",
+      "type": "io.cozy.contacts.groups",
+      "verbs": ["GET"]
+    },
     "apps": {
       "description": "Required by the cozy-bar to display the icons of the apps",
       "type": "io.cozy.apps",
@@ -35,5 +48,19 @@
       "type": "io.cozy.settings",
       "verbs": ["GET"]
     }
-  }
+  },
+  "intents": [
+    {
+      "action": "SHARE",
+      "type": ["application/vnd.twake.docs"],
+      "href": "/share/"
+    }
+  ],
+  "pointers": [
+    {
+      "mime": "application/vnd.twake.docs",
+      "open": "/docs/{externalId}/",
+      "create": "/docs/new/?instance={instance}&dir_id={dirId}"
+    }
+  ]
 }
